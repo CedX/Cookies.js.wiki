@@ -27,14 +27,10 @@ const cookieStore = new CookieStore()
   .set("foo", "bar")
   .set("prefix:bar", "baz");
 
-const prefixedStore = new CookieStore({keyPrefix: "prefix:"})
-  .set("baz", "qux");
-
-for (const [key, value] of prefixedStore) {
-  console.log(`${key} => ${value}`);
-  // Round 1: "bar => baz"
-  // Round 2: "baz => qux"
-}
+const prefixedStore = new CookieStore({keyPrefix: "prefix:"}).set("baz", "qux");
+for (const [key, value] of prefixedStore) console.log(`${key} => ${value}`);
+// Round 1: "bar => baz"
+// Round 2: "baz => qux"
 ```
 
 > [!NOTE]
