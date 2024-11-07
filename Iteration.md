@@ -9,12 +9,10 @@ const cookieStore = new CookieStore()
   .set("bar", "baz")
   .set("baz", "qux");
 
-for (const [key, value] of cookieStore) {
-  console.log(`${key} => ${value}`);
-  // Round 1: "foo => bar"
-  // Round 2: "bar => baz"
-  // Round 3: "baz => qux"
-}
+for (const [key, value] of cookieStore) console.log(`${key} => ${value}`);
+// Round 1: "foo => bar"
+// Round 2: "bar => baz"
+// Round 3: "baz => qux"
 ```
 
 > [!WARNING]
